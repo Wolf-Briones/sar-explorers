@@ -1,0 +1,149 @@
+{
+  "id": "/?source=pwa",
+  "name": "SAR-EXPLORERS",
+  "short_name": "SAR-EX",
+  "description": "Explora y analiza datos SAR de misiones Sentinel-1, UAVSAR y NISAR. Compara imágenes, detecta cambios ambientales y genera hipótesis científicas sobre inundaciones, deforestación y retroceso glaciar.",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "scope": "/",
+  "start_url": "/index.html?source=pwa",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "landscape-primary",
+  "theme_color": "#8936FF",
+  "background_color": "#2EC6FE",
+  "categories": ["science", "maps", "utilities", "education", "productivity"],
+  "screenshots": [
+    {
+      "src": "/screenshots/zone-selection.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "Selección de área de estudio"
+    },
+    {
+      "src": "/screenshots/sar-comparison.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "Comparación SAR antes y después"
+    },
+    {
+      "src": "/screenshots/analysis-report.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "Reporte automático con hipótesis"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/assets/icons/icon512_rounded.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/assets/icons/icon512_maskable.png",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nueva misión",
+      "short_name": "Misión",
+      "description": "Inicia un análisis seleccionando un área de estudio.",
+      "url": "/mission/new",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-mission.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Comparar SAR",
+      "short_name": "Comparar",
+      "description": "Accede al visor comparativo de imágenes SAR (antes vs después).",
+      "url": "/compare",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-compare.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Resultados offline",
+      "short_name": "Offline",
+      "description": "Accede a datos descargados y análisis guardados sin conexión.",
+      "url": "/offline",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-offline.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Comunidad científica",
+      "short_name": "Comunidad",
+      "description": "Explora y comparte hipótesis y resultados con otros usuarios.",
+      "url": "/community",
+      "icons": [
+        {
+          "src": "/assets/icons/shortcut-community.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": ["image/*", "application/pdf"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+sar",
+      "url": "/open?data=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/import",
+      "accept": {
+        "application/geo+json": [".geojson"],
+        "application/geotiff": [".tif", ".tiff"],
+        "application/pdf": [".pdf"]
+      }
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://sar-explorers.org"
+    }
+  ],
+  "prefer_related_applications": false
+}
